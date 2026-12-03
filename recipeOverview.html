@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="main-project/">
     <title>Review Recipe Card</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="stylesRecipe.css">
 </head>
 <body>
         <div id="site-navBar">
@@ -16,20 +18,22 @@
         </div>
         <div id="site-footer">
         </div>
-   
+
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="./app.js" defer></script>
+    <p id="message"></p>
+
     <div id="RecipeCardOverview">
-        <img>
+        <img id="RecipeCardImage">
         <div class="RecipeCardDetails">
             <h1 id="RecipeCardName"></h1>
             <h2 id="RecipeCardCategory"></h2>
             <h2 id="RecipeCardCookTime"></h2>
             <h2 id="RecipeCardServingSize"></h2>
             <div id="RecipeCardOptions">
-                <button id="RecipeCardOptionFavorite"></button>
-                <button id="RecipeCardOptionEdit"></button>
-                <button id="RecipeCardOptionDelete"></button>
+                <button id="RecipeCardOptionFavorite">Favorite</button>
+                <button id="RecipeCardOptionEdit">Edit</button>
+                <button id="RecipeCardOptionDelete">Delete</button>
             </div>
         </div>
 
@@ -42,6 +46,118 @@
             <ol id="RecipeCardInstructions"></ol>
         </div>
     </div>
-    <button id="RecipeCardBack"></button>
+    <a id="RecipeCardBack" href="index.html">Back to Recipes</a>
+
+    <form id="RecipeForm" class="recipe-form">
+        <h1 id="formTitle">Add Recipe</h1>
+
+        <div class="form-section">
+            <h2>Details</h2>
+
+            <p>Recipe Name</p>
+            <input type="text" id="recipeName" maxlength="80" placeholder="e.g. Chocolate Chip Cookies" required>
+
+            <p>Category</p>
+            <select id="recipeCategory" required>
+                <option value="">-- Choose a category --</option>
+                <option value="Appetizer">Appetizer</option>
+                <option value="Main Course">Main Course</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Beverage">Beverage</option>
+                <option value="Side Dish">Side Dish</option>
+                <option value="Vegan">Vegan</option>
+                <option value="Low Carb">Low Carb</option>
+                <option value="Gluten-Free">Gluten-Free</option>
+                <option value="Dairy-Free">Dairy-Free</option>
+                <option value="Nuts-Free">Nuts-Free</option>
+            </select>
+
+            <p>Cooking Time (minutes)</p>
+            <input type="number" id="recipeCookTime" min="1" placeholder="e.g. 30" required>
+
+            <p>Servings</p>
+            <input type="number" id="recipeServings" min="1" placeholder="e.g. 4" required>
+        </div>
+
+        <div class="form-section">
+            <h2>Image</h2>
+
+            <div class="image-choices">
+                <input type="radio" name="imageType" value="upload"> Upload
+                <input type="radio" name="imageType" value="link"> Link
+                <input type="radio" name="imageType" value="preset" checked> Pre-defined
+            </div>
+
+            <p>Upload an Image</p>
+            <input type="file" id="recipeImageFile" accept="image/*">
+
+            <p>Image Link</p>
+            <input type="url" id="recipeImageLink" placeholder="https://example.com/dish.jpg">
+
+            <p>Pick an Image</p>
+            <select id="recipeImagePreset">
+                <option value="accessory-files/picture.png">Default Dish</option>
+            </select>
+        </div>
+
+        <div class="form-section">
+            <h2>Ingredients</h2>
+
+            <div id="ingredientRows">
+                <div class="ingredient-row">
+                    <input type="text" class="quantity" placeholder="Qty">
+                    <select class="unit">
+                        <option value="">Unit</option>
+                        <option value="cup">cup</option>
+                        <option value="tbsp">tbsp</option>
+                        <option value="tsp">tsp</option>
+                        <option value="oz">oz</option>
+                        <option value="lb">lb</option>
+                        <option value="g">g</option>
+                        <option value="ml">ml</option>
+                        <option value="pinch">pinch</option>
+                    </select>
+                    <input type="text" class="ingredient-name" maxlength="60" placeholder="Ingredient (e.g. flour)">
+                    <button type="button" class="delete-button" onclick="removeRow(this)">X</button>
+                </div>
+            </div>
+            <button type="button" id="addIngredientButton">Add Ingredient</button>
+        </div>
+
+        <div class="form-section">
+            <h2>Preparation Steps</h2>
+
+            <ol id="stepRows">
+                <li class="step-row">
+                    <textarea rows="2" maxlength="500" placeholder="Describe this step..."></textarea>
+                    <button type="button" class="delete-button" onclick="removeRow(this)">X</button>
+                </li>
+            </ol>
+            <button type="button" id="addStepButton">Add Step</button>
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" id="cancelButton" class="cancel-button">Cancel</button>
+            <button type="submit" class="submit-button">Save Recipe</button>
+        </div>
+    </form>
+
+    <div id="EditConfirmPopup" class="popup hidden">
+        <h2>Save Changes?</h2>
+        <p>Are you sure you want to save the changes to this recipe?</p>
+        <div class="popup-buttons">
+            <button type="button" id="editCancelButton" class="cancel-button">Cancel</button>
+            <button type="button" id="editSaveButton" class="submit-button">Save</button>
+        </div>
+    </div>
+
+    <div id="DeleteConfirmPopup" class="popup hidden">
+        <h2>Delete Recipe?</h2>
+        <p>Are you sure you want to delete this recipe? This cannot be undone.</p>
+        <div class="popup-buttons">
+            <button type="button" id="deleteCancelButton" class="cancel-button">Cancel</button>
+            <button type="button" id="deleteYesButton" class="delete-button">Delete</button>
+        </div>
+    </div>
 </body>
 </html>

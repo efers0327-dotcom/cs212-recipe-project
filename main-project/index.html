@@ -1,26 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title></title>
-        <link rel="stylesheet" href="./styles.css"/>
-    </head>
-    <body>
-    
-        <div id="site-navBar">
-            
-        </div>
-        <div class="searchBar">
-        </div>
-            
-        <div class="main_content">
-        </div>
-      
-        <div id="site-footer">
-            
-        </div>
-   
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-        <script src="./app.js" defer></script>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Recipe Tracker | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #D97706;">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Food Recipe Tracker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="recipeOverview.html?mode=add">Add Recipe</a></li>
+                        <li class="nav-item"><a class="nav-link" href="favorites.html">Favorites</a></li>
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 py-md-5">
+        <section class="mb-4" style="padding: 1rem 0;">
+            <p class="mb-2" style="font-size: 0.8rem; font-weight: bold; letter-spacing: 0.12rem;">YOUR PERSONAL COOKBOOK</p>
+            <h1>Find your next favorite recipe</h1>
+            <p class="text-muted">Search, filter, and organize the recipes you love.</p>
+        </section>
+
+        <section class="p-3 p-md-4 mb-5 rounded bg-light" aria-label="Recipe search and filters">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-lg-6">
+                    <label for="recipe-search" class="form-label">Search recipes</label>
+                    <input type="search" class="form-control" id="recipe-search" placeholder="Search by recipe, ingredient, or category">
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="category-search" class="form-label">Category</label>
+                    <select class="form-select" id="category-search">
+                        <option value="all">All Categories</option>
+                        <option value="Appetizer">Appetizer</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Vegan">Vegan</option>
+                        <option value="Low-Carb">Low-Carb</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="category-sort" class="form-label">Sort recipes</label>
+                    <select class="form-select" id="category-sort">
+                        <option value="cook-time">Cooking Time</option>
+                        <option value="A-Z">Name (A–Z)</option>
+                        <option value="date-added">Date Added</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-3">
+            <h2>All Recipes</h2>
+        </section>
+
+        <section id="recipe-list" class="row g-4" aria-label="Recipe list">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <article class="recipe-card h-100 rounded bg-light overflow-hidden">
+                    <div role="img" aria-label="Recipe image placeholder" class="d-flex align-items-center justify-content-center bg-secondary-subtle" style="height: 200px;">Recipe Image</div>
+                    <div class="p-3">
+                        <span class="badge text-bg-secondary">Main Course</span>
+                        <h3 class="h4 mt-2">Sample Recipe</h3>
+                        <p class="text-muted">A sample card layout for the recipe list.</p>
+                        <p>30 minutes</p>
+                        <a class="btn btn-primary" href="recipeOverview.html">View Recipe</a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12" id="no-recipes-message" hidden>
+                <p class="text-center p-4 bg-light rounded">No recipes to display yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 mt-5" style="background-color: #D97706; color: whitesmoke;">
+        <div class="container"><p class="mb-0">Food Recipe Tracker</p></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script src="app-tate.js"></script>
+</body>
 </html>

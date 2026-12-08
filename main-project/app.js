@@ -1,399 +1,400 @@
-
-function saveRecipe(recipeName, recipeCategory, ingredients, preparationSteps,
-    cookingTime, servingSize){
-
-
-    const recipe = {
-        id: Date.now().toString(),
-        recipeImg: any,
-        recipeName: any,
-        recipeCategory: any,
-        ingredients: any,
-        preparationSteps: any, 
-        cookingTime: any, 
-        servingSize: any
+const sampleRecipes = [
+    {
+        id: 1,
+        name: "Chocolate Chip Cookies",
+        category: "Dessert",
+        cookTime: 25,
+        servings: 24,
+        image: "accessory-files/picture.png",
+        ingredients: [
+            { quantity: "2 1/4", unit: "cups", name: "flour" },
+            { quantity: "1", unit: "cup", name: "butter" },
+            { quantity: "3/4", unit: "cup", name: "sugar" },
+            { quantity: "2", unit: "", name: "eggs" },
+            { quantity: "2", unit: "cups", name: "chocolate chips" }
+        ], 
+        steps: [
+            "Preheat the oven to 375°F.",
+            "Mix the butter and sugar until creamy.",
+            "Beat in the eggs, then stir in the flour.",
+            "Fold in the chocolate chips.",
+            "Bake for 10 minutes."
+        ]
+    },
+    {
+        id: 2,
+        name: "Spaghetti Bolognese",
+        category: "Main Course",
+        cookTime: 45,
+        servings: 4,
+        image: "accessory-files/picture.png",
+        ingredients: [
+            { quantity: "1", unit: "lb", name: "spaghetti" },
+            { quantity: "1", unit: "lb", name: "ground beef" },
+            { quantity: "1", unit: "", name: "onion" },
+            { quantity: "24", unit: "oz", name: "tomato sauce" }
+        ],
+        steps: [
+            "Boil the spaghetti until tender.",
+            "Brown the beef and onion in a pan.",
+            "Add the tomato sauce and simmer for 20 minutes.",
+            "Serve the sauce over the spaghetti."
+        ]
     }
+];
 
+let recipes = JSON.parse(localStorage.getItem("recipes")) || sampleRecipes;
 
+const params = new URLSearchParams(window.location.search);
+const pageId = params.get("id");
+const pageMode = params.get("mode");
+let uploadedImage = "";
+let pendingRecipe = null;
+
+function saveRecipes() {
+    localStorage.setItem("recipes", JSON.stringify(recipes));
 }
 
-//additions from tate
-//Get the saved recipes from local storage.
-function getRecipes()
-{
-    //Get the recipes that were saved by the app.
-    const savedRecipes = localStorage.getItem("recipes");
-
-    //Return an empty list ifno recipes exist.
-    return savedRecipes ? JSON.parse(savedRecipes) : [];
+function findRecipe(id) {
+    return recipes.find(r => r.id == id);
 }
 
-//Get the name of a recipe.
-function getRecipeName(recipe)
-{
-    //Use the recipe name.
-    return recipe.name || "Unnamed Recipe";
+function showMessage(text, type) {
+    const message = document.getElementById("message");
+    message.textContent = text;
+    message.className = type;
 }
 
-//Get the cooking time of a recipe.
-function getCookingTime(recipe)
-{
-    //Use the recipe cooking time.
-    return Number(recipe.cookingTime ?? 0);
-}
-
-//Check ifa recipe is a favorite.
-function isFavorite(recipe)
-{
-    //Check the favorite property.
-    return recipe.isFavorite === true;
-}
-
-//Get the number of favorites for a recipe.
-function getFavoriteCount(recipe)
-{
-    //Use the saved favorite count when available.
-    if(Number(recipe.favoriteCount) > 0) {
-        return Number(recipe.favoriteCount);
+function goTo(page, text) {
+    if (page.includes("?")) {
+        window.location.href = page + "&message=" + encodeURIComponent(text);
+    } else {
+        window.location.href = page + "?message=" + encodeURIComponent(text);
     }
-
-    //Treat a favorite recipe as one favorite.
-    return isFavorite(recipe) ? 1 : 0;
 }
 
-//Format a recipe card.
-function createRecipeCard(recipe)
-{
-    //Create the card container.
-    const card = document.createElement("div");
-
-    //Add Bootstrap card styling.
-    card.className = "col-md-6 col-lg-4 mb-3";
-
-    //Get the recipe information.
-    const name = getRecipeName(recipe);
-    const category = recipe.category || "Uncategorized";
-    const time = getCookingTime(recipe);
-
-    //Add the recipe information to the card.
-    card.innerHTML = `
-        <div class="card h-100 recipe-card">
-            <div class="card-body">
-                <h5 class="card-title">${escapeHTML(name)}</h5>
-                <p class="card-text">${escapeHTML(category)}</p>
-                <p class="card-text">${time} minutes</p>
+function createRecipeCard(recipe) {
+    return `
+        <div class="recipe-card">
+            <img src="${recipe.image}" alt="${recipe.name}">
+            <div class="recipe-info">
+                <h2>${recipe.name}</h2>
+                <p>Category: ${recipe.category}</p>
+                <p>Cooking Time: ${recipe.cookTime} minutes</p>
+                <a href="../recipeOverview.html?id=${recipe.id}">View Recipe</a>
             </div>
         </div>
     `;
-
-    //Return the finished card.
-    return card;
 }
 
-//Protect displayed text from HTML injection.
-function escapeHTML(value)
-{
-    //Convert the value into a safe string.
-    const element = document.createElement("span");
+function showRecipeCards() {
+    const container = document.querySelector(".main_content");
+    container.innerHTML = `
+        <p id="message"></p>
+        <a href="../recipeOverview.html?mode=add">+ Add Recipe</a>
+    `;
 
-    //Set the text instead of HTML.
-    element.textContent = String(value);
-
-    //Return the safe text.
-    return element.innerHTML;
+    for (const recipe of recipes) {
+        container.innerHTML += createRecipeCard(recipe);
+    }
 }
 
-//Display recipes on the home page.
-function displayRecipes(recipes)
-{
-    //Find the recipe list.
-    const recipeList = document.getElementById("recipe-list");
+function showRecipeDetail(recipe) {
+    document.getElementById("RecipeCardImage").src = recipe.image;
+    document.getElementById("RecipeCardImage").alt = recipe.name;
+    document.getElementById("RecipeCardName").textContent = recipe.name;
+    document.getElementById("RecipeCardCategory").textContent = "Category: " + recipe.category;
+    document.getElementById("RecipeCardCookTime").textContent = "Cooking Time: " + recipe.cookTime + " minutes";
+    document.getElementById("RecipeCardServingSize").textContent = "Serves: " + recipe.servings;
 
-    //Stop ifthe recipe list does not exist.
-    if(!recipeList) return;
-
-    //Clear the old recipe cards.
-    recipeList.innerHTML = "";
-
-    //Find the empty message.
-    const emptyMessage = document.getElementById("empty-state");
-
-    //Show the empty message ifthere are no recipes.
-    if(emptyMessage) {
-        emptyMessage.style.display = recipes.length === 0 ? "block" : "none";
+    const ingredientList = document.getElementById("RecipeCardingredientsList");
+    ingredientList.innerHTML = "";
+    for (const ingredient of recipe.ingredients) {
+        const item = document.createElement("li");
+        item.textContent = ingredient.quantity + " " + ingredient.unit + " " + ingredient.name;
+        ingredientList.appendChild(item);
     }
 
-    //Create a card for each recipe.
-    recipes.forEach(function(recipe) {
-        //Add the recipe card to the page.
-        recipeList.appendChild(createRecipeCard(recipe));
-    });
+    const stepList = document.getElementById("RecipeCardInstructions");
+    stepList.innerHTML = "";
+    for (const step of recipe.steps) {
+        const item = document.createElement("li");
+        item.textContent = step;
+        stepList.appendChild(item);
+    }
+
+    const favoriteButton = document.getElementById("RecipeCardOptionFavorite");
+    favoriteButton.textContent = recipe.favorite ? "Unfavorite" : "Favorite";
+    favoriteButton.onclick = function () {
+        recipe.favorite = !recipe.favorite;
+        saveRecipes();
+        favoriteButton.textContent = recipe.favorite ? "Unfavorite" : "Favorite";
+        showMessage(recipe.favorite ? "Added to favorites!" : "Removed from favorites.", "success");
+    };
+
+    document.getElementById("RecipeCardOptionEdit").onclick = function () {
+        window.location.href = "../recipeOverview.html?mode=edit&id=" + recipe.id;
+    };
+
+    document.getElementById("RecipeCardOptionDelete").onclick = function () {
+        document.getElementById("DeleteConfirmPopup").classList.remove("hidden");
+    };
+
+    document.getElementById("deleteCancelButton").onclick = function () {
+        document.getElementById("DeleteConfirmPopup").classList.add("hidden");
+    };
+
+    document.getElementById("deleteYesButton").onclick = function () {
+        recipes = recipes.filter(r => r.id != recipe.id);
+        saveRecipes();
+        goTo("index.html", recipe.name + " was deleted.");
+    };
 }
 
-//Search, filter, and sort home page recipes.
-function updateRecipeList()
-{
-    //Get all saved recipes.
-    let recipes = getRecipes();
-
-    //Get the search input.
-    const searchInput = document.getElementById("recipe-search");
-
-    //Get the category dropdown.
-    const categoryInput = document.getElementById("category-search");
-
-    //Get the sorting dropdown.
-    const sortInput = document.getElementById("category-sort");
-
-    //Get the search text.
-    const searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
-
-    //Get the selected category.
-    const selectedCategory = categoryInput ? categoryInput.value.toLowerCase() : "all";
-
-    //Search by recipe name, ingredients, and category.
-    recipes = recipes.filter(function(recipe) {
-        //Get the recipe name.
-        const name = getRecipeName(recipe).toLowerCase();
-
-        //Get the recipe category.
-        const category = String(recipe.category || "").toLowerCase();
-
-        //Get the recipe ingredients.
-        const ingredients = Array.isArray(recipe.ingredients)
-            ? recipe.ingredients.join(" ").toLowerCase()
-            : String(recipe.ingredients || "").toLowerCase();
-
-        //Check whether the search text matches.
-        return name.includes(searchText) ||
-            category.includes(searchText) ||
-            ingredients.includes(searchText);
-    });
-
-    //Filter recipes by category.
-    if(selectedCategory && selectedCategory !== "all") {
-        //Keep recipes that match the selected category.
-        recipes = recipes.filter(function(recipe)
-        {
-            //Compare categories without spaces or hyphens.
-            const recipeCategory = String(recipe.category || "")
-                .toLowerCase().replace(/[\s-]/g, "");
-
-            //Compare the selected category.
-            const chosenCategory = selectedCategory.replace(/[\s-]/g, "");
-
-            //Return whether the categories match.
-            return recipeCategory === chosenCategory;
-        });
-    }
-
-    //Get the selected sorting option.
-    const sortOption = sortInput ? sortInput.value.toLowerCase() : "";
-
-    //Sort by cooking time.
-    if(sortOption.includes("cook"))
-    {
-        //Put the shortest recipes first.
-        recipes.sort(function(a, b)
-        {
-            return getCookingTime(a) - getCookingTime(b);
-        });
-    }
-
-    //Sort alphabetically.
-    else if(sortOption === "a-z")
-    {
-        //Put A first and Z last.
-        recipes.sort(function(a, b) {
-            return getRecipeName(a).localeCompare(getRecipeName(b));
-        });
-    }
-
-    //Sort in reverse alphabetical order.
-    else if(sortOption === "z-a")
-    {
-        //Put Z first and A last.
-        recipes.sort(function(a, b) {
-            return getRecipeName(b).localeCompare(getRecipeName(a));
-        });
-    }
-
-    //Sort by date added.
-    else if(sortOption.includes("date"))
-    {
-        //Put the newest recipes first.
-        recipes.sort(function(a, b) {
-            return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
-        });
-    }
-
-    //Display the updated recipe list.
-    displayRecipes(recipes);
+function addIngredientRow() {
+    const rows = document.getElementById("ingredientRows");
+    const newRow = rows.children[0].cloneNode(true);
+    newRow.querySelector(".quantity").value = "";
+    newRow.querySelector(".unit").value = "";
+    newRow.querySelector(".ingredient-name").value = "";
+    rows.appendChild(newRow);
+    return newRow;
 }
 
-//Display favorite recipes.
-function displayFavorites()
-{
-    //Find the favorites list.
-    const favoritesList = document.getElementById("favorites-list");
-
-    //Stop ifthe favorites list does not exist.
-    if(!favoritesList) return;
-
-    //Get all saved recipes.
-    const recipes = getRecipes();
-
-    //Keep only favorite recipes.
-    const favorites = recipes.filter(function(recipe)
-    {
-        return isFavorite(recipe);
-    });
-
-    //Clear the old favorite cards.
-    favoritesList.innerHTML = "";
-
-    //Find the empty favorites message.
-    const emptyMessage = document.getElementById("empty-favorites");
-
-    //Show the empty message when there are no favorites.
-    if(emptyMessage)
-    {
-        emptyMessage.style.display = favorites.length === 0 ? "block" : "none";
-    }
-
-    //Display each favorite recipe.
-    favorites.forEach(function(recipe)
-    {
-        //Create and add the recipe card.
-        favoritesList.appendChild(createRecipeCard(recipe));
-    });
+function addStepRow() {
+    const rows = document.getElementById("stepRows");
+    const newRow = rows.children[0].cloneNode(true);
+    newRow.querySelector("textarea").value = "";
+    rows.appendChild(newRow);
+    return newRow;
 }
 
-//Display dashboard statistics.
-function displayDashboard()
-{
-    //Get all saved recipes.
-    const recipes = getRecipes();
+function removeRow(button) {
+    const row = button.parentElement;
+    if (row.parentElement.children.length > 1) {
+        row.remove();
+    }
+}
 
-    //Find the total recipes element.
-    const totalRecipes = document.getElementById("total-recipes");
+function fillForm(recipe) {
+    document.getElementById("formTitle").textContent = "Edit Recipe";
+    document.getElementById("recipeName").value = recipe.name;
+    document.getElementById("recipeCategory").value = recipe.category;
+    document.getElementById("recipeCookTime").value = recipe.cookTime;
+    document.getElementById("recipeServings").value = recipe.servings;
 
-    //Find the total categories element.
-    const totalCategories = document.getElementById("total-categories");
-
-    //Find the most favorited element.
-    const mostFavorited = document.getElementById("most-favorited");
-
-    //Find the recently added section.
-    const recentlyAdded = document.getElementById("recently-added");
-
-    //Display the total number of recipes.
-    if(totalRecipes)
-    {
-        totalRecipes.textContent = recipes.length;
+    if (recipe.image.startsWith("data:")) {
+        uploadedImage = recipe.image;
+        document.querySelector('input[value="upload"]').checked = true;
+    } else if (recipe.image.startsWith("http")) {
+        document.getElementById("recipeImageLink").value = recipe.image;
+        document.querySelector('input[value="link"]').checked = true;
     }
 
-    //Get the unique recipe categories.
-    const categories = recipes
-        .map(function(recipe)
-        {
-            return String(recipe.category || "").trim().toLowerCase();
-        })
-        .filter(function(category)
-        {
-            return category !== "";
-        });
-
-    //Count the unique categories.
-    const uniqueCategories = [...new Set(categories)];
-
-    //Display the total categories.
-    if(totalCategories)
-    {
-        totalCategories.textContent = uniqueCategories.length;
+    for (let i = 0; i < recipe.ingredients.length; i++) {
+        let row = document.querySelectorAll(".ingredient-row")[i];
+        if (!row) {
+            row = addIngredientRow();
+        }
+        row.querySelector(".quantity").value = recipe.ingredients[i].quantity;
+        row.querySelector(".unit").value = recipe.ingredients[i].unit;
+        row.querySelector(".ingredient-name").value = recipe.ingredients[i].name;
     }
 
-    //Find the recipe with the most favorites.
-    const favoriteRecipes = [...recipes].sort(function(a, b) {
-        return getFavoriteCount(b) - getFavoriteCount(a);
-    });
+    for (let i = 0; i < recipe.steps.length; i++) {
+        let row = document.querySelectorAll(".step-row")[i];
+        if (!row) {
+            row = addStepRow();
+        }
+        row.querySelector("textarea").value = recipe.steps[i];
+    }
+}
 
-    //Display the most favorited recipe.
-    if(mostFavorited)
-    {
-        if(favoriteRecipes.length > 0 && getFavoriteCount(favoriteRecipes[0]) > 0) {
-            mostFavorited.textContent = getRecipeName(favoriteRecipes[0]);
+function getImage() {
+    const choice = document.querySelector('input[name="imageType"]:checked').value;
+
+    if (choice === "upload" && uploadedImage !== "") {
+        return uploadedImage;
+    }
+    if (choice === "link" && document.getElementById("recipeImageLink").value.trim() !== "") {
+        return document.getElementById("recipeImageLink").value.trim();
+    }
+    return document.getElementById("recipeImagePreset").value;
+}
+
+function readForm() {
+    const recipe = {
+        name: document.getElementById("recipeName").value.trim(),
+        category: document.getElementById("recipeCategory").value,
+        cookTime: Number(document.getElementById("recipeCookTime").value),
+        servings: Number(document.getElementById("recipeServings").value),
+        image: getImage(),
+        ingredients: [],
+        steps: []
+    };
+
+    for (const row of document.querySelectorAll(".ingredient-row")) {
+        const name = row.querySelector(".ingredient-name").value.trim();
+        if (name !== "") {
+            recipe.ingredients.push({
+                quantity: row.querySelector(".quantity").value.trim(),
+                unit: row.querySelector(".unit").value,
+                name: name
+            });
+        }
+    }
+
+    for (const box of document.querySelectorAll(".step-row textarea")) {
+        const step = box.value.trim();
+        if (step !== "") {
+            recipe.steps.push(step);
+        }
+    }
+
+    return recipe;
+}
+
+function checkForm(recipe, editId) {
+    if (recipe.name === "") {
+        return "Please enter a recipe name.";
+    }
+    const sameName = recipes.find(r => r.name.toLowerCase() === recipe.name.toLowerCase() && r.id != editId);
+    if (sameName) {
+        return "A recipe with that name already exists.";
+    }
+    if (recipe.category === "") {
+        return "Please choose a category.";
+    }
+    if (!(recipe.cookTime > 0)) {
+        return "Please enter a cooking time greater than 0.";
+    }
+    if (!(recipe.servings > 0)) {
+        return "Please enter how many servings.";
+    }
+    if (recipe.ingredients.length === 0) {
+        return "Please add at least one ingredient.";
+    }
+    if (recipe.steps.length === 0) {
+        return "Please add at least one step.";
+    }
+    return "";
+}
+
+function saveNewRecipe(recipe) {
+    recipe.id = Date.now();
+    recipe.favorite = false;
+    recipe.dateAdded = new Date().toISOString();
+    recipes.push(recipe);
+
+    try {
+        saveRecipes();
+    } catch (error) {
+        recipes.pop();
+        showMessage("Could not save. The image may be too big, try a link instead.", "error");
+        return;
+    }
+    goTo("index.html", "Recipe saved!");
+}
+
+function saveEditedRecipe(oldRecipe, newRecipe) {
+    Object.assign(oldRecipe, newRecipe);
+
+    try {
+        saveRecipes();
+    } catch (error) {
+        showMessage("Could not save. The image may be too big, try a link instead.", "error");
+        return;
+    }
+    goTo("../recipeOverview.html?id=" + oldRecipe.id, "Recipe updated!");
+}
+
+function setUpForm(editRecipe) {
+    const form = document.getElementById("RecipeForm");
+
+    document.getElementById("addIngredientButton").onclick = addIngredientRow;
+    document.getElementById("addStepButton").onclick = addStepRow;
+
+    document.getElementById("recipeImageFile").onchange = function () {
+        const file = this.files[0];
+        if (!file) {
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+            uploadedImage = reader.result;
+        };
+        reader.readAsDataURL(file);
+    };
+
+    document.getElementById("cancelButton").onclick = function () {
+        if (editRecipe) {
+            window.location.href = "../recipeOverview.html?id=" + editRecipe.id;
         } else {
-            mostFavorited.textContent = "No favorites yet";
+            window.location.href = "index.html";
+        }
+    };
+
+    if (editRecipe) {
+        fillForm(editRecipe);
+    }
+
+    form.onsubmit = function (event) {
+        event.preventDefault();
+
+        const recipe = readForm();
+        const problem = checkForm(recipe, editRecipe ? editRecipe.id : null);
+        if (problem !== "") {
+            showMessage(problem, "error");
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        if (editRecipe) {
+            pendingRecipe = recipe;
+            document.getElementById("EditConfirmPopup").classList.remove("hidden");
+        } else {
+            saveNewRecipe(recipe);
+        }
+    };
+
+    document.getElementById("editCancelButton").onclick = function () {
+        document.getElementById("EditConfirmPopup").classList.add("hidden");
+    };
+
+    document.getElementById("editSaveButton").onclick = function () {
+        saveEditedRecipe(editRecipe, pendingRecipe);
+    };
+}
+
+function startPage() {
+    if (!document.getElementById("RecipeCardOverview")) {
+        showRecipeCards();
+    } else if (pageMode === "add") {
+        document.getElementById("RecipeCardOverview").classList.add("hidden");
+        document.getElementById("RecipeCardBack").classList.add("hidden");
+        setUpForm(null);
+    } else {
+        const recipe = findRecipe(pageId);
+        if (!recipe) {
+            goTo("index.html", "Recipe not found.");
+            return;
+        }
+
+        if (pageMode === "edit") {
+            document.getElementById("RecipeCardOverview").classList.add("hidden");
+            document.getElementById("RecipeCardBack").classList.add("hidden");
+            setUpForm(recipe);
+        } else {
+            document.getElementById("RecipeForm").classList.add("hidden");
+            showRecipeDetail(recipe);
         }
     }
 
-    //Display recently added recipes.
-    if(recentlyAdded)
-    {
-        //Sort recipes by date added.
-        const recentRecipes = [...recipes].sort(function(a, b)
-        {
-            return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
-        });
-
-        //Clear the old recent recipes.
-        recentlyAdded.innerHTML = "";
-
-        //Display the five newest recipes.
-        recentRecipes.slice(0, 5).forEach(function(recipe)
-        {
-            //Create a recipe card.
-            recentlyAdded.appendChild(createRecipeCard(recipe));
-        });
-
-        //Show a message ifthere are no recipes.
-        if(recentRecipes.length === 0) {
-            recentlyAdded.textContent = "No recipes have been added yet.";
-        }
+    const message = params.get("message");
+    if (message) {
+        const isError = message.includes("not found");
+        showMessage(message, isError ? "error" : "success");
     }
 }
 
-//Set up the home page.
-function setupHomePage()
-{
-    //Find the search input.
-    const searchInput = document.getElementById("recipe-search");
-
-    //Find the category dropdown.
-    const categoryInput = document.getElementById("category-search");
-
-    //Find the sorting dropdown.
-    const sortInput = document.getElementById("category-sort");
-
-    //Update recipes when the search changes.
-    if(searchInput) {
-        searchInput.addEventListener("input", updateRecipeList);
-    }
-
-    //Update recipes when the category changes.
-    if(categoryInput) {
-        categoryInput.addEventListener("change", updateRecipeList);
-    }
-
-    //Update recipes when the sorting changes.
-    if(sortInput) {
-        sortInput.addEventListener("change", updateRecipeList);
-    }
-
-    //Display the initial recipe list.
-    updateRecipeList();
-}
-
-//Start the page features after the HTML loads.
-document.addEventListener("DOMContentLoaded", function()
-{
-    //Set up the home page.
-    setupHomePage();
-
-    //Display the favorites page.
-    displayFavorites();
-
-    //Display the dashboard.
-    displayDashboard();
-});
+startPage();

@@ -48,13 +48,13 @@ a:hover{
 .recipe-card {
   border-radius: 1rem;
   padding: 1rem;
-  background-color: #ffe5d0;
+  background-color: wheat;
   color: #ca6510;
   border: 1px solid #feb272;
   box-shadow: 12px 12px 2px 1px rgb(0 0 255 / 0.2);
 }
 
-@media (max-width: 1024px){
+@media (min-width: 769px){
     img{
     height: 300px;
     width: 300px;
@@ -72,6 +72,10 @@ a:hover{
     p{
         font-weight: light;
     }
+    .recipe-card{
+        box-shadow: 8px 8px 2px 1px rgb(0 0 255 / 0.2);
+        font-size: 90%;
+    }
     
 }
 @media (max-width: 480px){
@@ -82,7 +86,11 @@ a:hover{
     p {
         font-weight: lighter;
     }
-    
+    .recipe-card{
+        padding: 0.5rem;
+        box-shadow: 5px 5px 2px 1px rgb(0 0 255 / 0.2);
+        font-size: 80%;
+    }
 }
 
 :root {

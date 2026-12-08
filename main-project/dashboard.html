@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Recipe Tracker | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #D97706;">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Food Recipe Tracker</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="recipeOverview.html?mode=add">Add Recipe</a></li>
+                        <li class="nav-item"><a class="nav-link" href="favorites.html">Favorites</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 py-md-5">
+        <section class="mb-4" style="padding: 1rem 0;">
+            <h1>Recipe Dashboard</h1>
+            <p class="text-muted">recipe collection overview.</p>
+        </section>
+
+        <section class="row g-3 mb-5" aria-label="Recipe statistics">
+            <div class="col-12 col-md-4">
+                <article class="recipe-card h-100 rounded bg-light p-3">
+                    <p class="text-muted mb-2">Total Recipes</p>
+                    <p class="display-5 fw-bold mb-0" id="total-recipes">0</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="recipe-card h-100 rounded bg-light p-3">
+                    <p class="text-muted mb-2">Categories Used</p>
+                    <p class="display-5 fw-bold mb-0" id="total-categories">0</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-4">
+                <article class="recipe-card h-100 rounded bg-light p-3">
+                    <p class="text-muted mb-2">Most Favorited</p>
+                    <p class="h4 fw-bold mb-0" id="most-favorited">Not available yet</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+                <h2>Recently Added</h2>
+            </div>
+            <a href="index.html" class="btn btn-outline-primary">View All Recipes</a>
+        </section>
+
+        <section id="recently-added" class="row g-4" aria-label="Recently added recipes">
+            <div class="col-12" id="no-recent-recipes">
+                <p class="text-center p-4 bg-light rounded">No recently added recipes.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 mt-5" style="background-color: #D97706; color: whitesmoke;">
+        <div class="container"><p class="mb-0">Food Recipe Tracker</p></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script src="app-tate.js"></script>
+</body>
+</html>

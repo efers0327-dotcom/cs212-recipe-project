@@ -54,44 +54,7 @@ a:hover{
   box-shadow: 12px 12px 2px 1px rgb(0 0 255 / 0.2);
 }
 
-@media (min-width: 769px){
-    img{
-    height: 300px;
-    width: 300px;
-    }
-    p {
-        font-weight: normal;
-    }
-    
-}
-@media (max-width: 768px){
-    img{
-    height: 250px;
-    width: 250px;
-    }
-    p{
-        font-weight: light;
-    }
-    .recipe-card{
-        box-shadow: 8px 8px 2px 1px rgb(0 0 255 / 0.2);
-        font-size: 90%;
-    }
-    
-}
-@media (max-width: 480px){
-    img {
-    height: 200px;
-    width: 200px;
-    }
-    p {
-        font-weight: lighter;
-    }
-    .recipe-card{
-        padding: 0.5rem;
-        box-shadow: 5px 5px 2px 1px rgb(0 0 255 / 0.2);
-        font-size: 80%;
-    }
-}
+
 
 :root {
     color-scheme: light;
@@ -283,4 +246,43 @@ body {
 #RecipeCardOverview,
 .recipe-card {
     overflow-wrap: anywhere;
+}
+
+@media (min-width: 769px){
+    img{
+    height: 300px;
+    width: 300px;
+    }
+    p {
+        font-weight: normal;
+    }
+    
+}
+@media (max-width: 768px){
+    img{
+    height: 250px;
+    width: 250px;
+    }
+    p{
+        font-weight: light;
+    }
+    .recipe-card{
+        box-shadow: 8px 8px 2px 1px rgb(0 0 255 / 0.2);
+        font-size: 90%;
+    }
+    
+}
+@media (max-width: 480px){
+    img {
+    height: 200px;
+    width: 200px;
+    }
+    p {
+        font-weight: lighter;
+    }
+    .recipe-card{
+        padding: 0.5rem;
+        box-shadow: 5px 5px 2px 1px rgb(0 0 255 / 0.2);
+        font-size: 80%;
+    }
 }

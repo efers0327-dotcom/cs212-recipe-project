@@ -5,7 +5,7 @@ const sampleRecipes = [
         category: "Dessert",
         cookTime: 25,
         servings: 24,
-        image: "accessory-files/picture.png",
+        image: "accessory-files/cookies.jpg",
         ingredients: [
             { quantity: "2 1/4", unit: "cups", name: "flour" },
             { quantity: "1", unit: "cup", name: "butter" },
@@ -27,7 +27,7 @@ const sampleRecipes = [
         category: "Main Course",
         cookTime: 45,
         servings: 4,
-        image: "accessory-files/picture.png",
+        image: "accessory-files/spaghetti.webp",
         ingredients: [
             { quantity: "1", unit: "lb", name: "spaghetti" },
             { quantity: "1", unit: "lb", name: "ground beef" },
@@ -319,11 +319,17 @@ function setUpForm(editRecipe) {
         if (!file) {
             return;
         }
+        document.querySelector('input[name="imageType"][value="upload"]').checked = true;
+
         const reader = new FileReader();
         reader.onload = function () {
             uploadedImage = reader.result;
         };
         reader.readAsDataURL(file);
+    };
+
+    document.getElementById("recipeImageLink").oninput = function () {
+        document.querySelector('input[name="imageType"][value="link"]').checked = true;
     };
 
     document.getElementById("cancelButton").onclick = function () {

@@ -69,6 +69,7 @@ function tate_createRecipeCard(recipe)
     //Add the recipe information to the card.
     card.innerHTML = `
         <div class="card h-100 recipe-card">
+            <img class="card-img-top" src="${tate_escapeHTML(recipe.image || "")}" alt="${tate_escapeHTML(name)}" style="height: 200px; width: 100%; object-fit: cover;">
             <div class="card-body">
                 <h5 class="card-title">${tate_escapeHTML(name)}</h5>
                 <p class="card-text">${tate_escapeHTML(category)}</p>

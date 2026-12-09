@@ -73,7 +73,7 @@ function tate_createRecipeCard(recipe)
                 <h5 class="card-title">${tate_escapeHTML(name)}</h5>
                 <p class="card-text">${tate_escapeHTML(category)}</p>
                 <p class="card-text">${time} minutes</p>
-                <a class="btn btn-primary" href="../recipeOverview.html?id=${encodeURIComponent(recipe.id)}">View Recipe</a>
+                <a class="btn btn-primary" href="recipeOverview.html?id=${encodeURIComponent(recipe.id)}">View Recipe</a>
             </div>
         </div>
     `;

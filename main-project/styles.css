@@ -1,21 +1,20 @@
-all{
-    
-    display: grid;
-    grid-template-columns: auto auto auto;
-    grid-template-rows: auto auto auto;
-    grid-template-areas: 
-    
-    'navBar navBar navBar'
-    'searchBar searchBar searchBar'
-    'main main main'
-    'footer footer footer';
-}
-
-
 
 body{
     background-color: goldenrod;
+    color: #222;
 
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+
+    grid-template-areas:
+        "navBar"
+        "searchBar"
+        "main"
+        "footer";
 }
 
 button{
@@ -90,10 +89,6 @@ a:hover{
     color-scheme: light;
 }
 
-body {
-    color: #222;
-    padding: 20px;
-}
 
 #RecipeCardOverview,
 .recipe-form,
@@ -238,7 +233,7 @@ body {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 #message {
@@ -276,4 +271,19 @@ body {
 #RecipeCardOverview,
 .recipe-card {
     overflow-wrap: anywhere;
+}
+nav {
+    grid-area: navBar;
+}
+
+.searchBar {
+    grid-area: searchBar;
+}
+
+main {
+    grid-area: main;
+}
+
+footer {
+    grid-area: footer;
 }

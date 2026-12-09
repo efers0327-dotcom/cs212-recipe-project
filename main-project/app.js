@@ -81,7 +81,7 @@ function createRecipeCard(recipe) {
                 <h2>${recipe.name}</h2>
                 <p>Category: ${recipe.category}</p>
                 <p>Cooking Time: ${recipe.cookTime} minutes</p>
-                <a href="../recipeOverview.html?id=${recipe.id}">View Recipe</a>
+                <a href="recipeOverview.html?id=${recipe.id}">View Recipe</a>
             </div>
         </div>
     `;
@@ -91,7 +91,7 @@ function showRecipeCards() {
     const container = document.querySelector(".main_content");
     container.innerHTML = `
         <p id="message"></p>
-        <a href="../recipeOverview.html?mode=add">+ Add Recipe</a>
+        <a href="recipeOverview.html?mode=add">+ Add Recipe</a>
     `;
 
     for (const recipe of recipes) {
@@ -133,7 +133,7 @@ function showRecipeDetail(recipe) {
     };
 
     document.getElementById("RecipeCardOptionEdit").onclick = function () {
-        window.location.href = "../recipeOverview.html?mode=edit&id=" + recipe.id;
+        window.location.href = "recipeOverview.html?mode=edit&id=" + recipe.id;
     };
 
     document.getElementById("RecipeCardOptionDelete").onclick = function () {
@@ -305,7 +305,7 @@ function saveEditedRecipe(oldRecipe, newRecipe) {
         showMessage("Could not save. The image may be too big, try a link instead.", "error");
         return;
     }
-    goTo("../recipeOverview.html?id=" + oldRecipe.id, "Recipe updated!");
+    goTo("recipeOverview.html?id=" + oldRecipe.id, "Recipe updated!");
 }
 
 function setUpForm(editRecipe) {
@@ -328,7 +328,7 @@ function setUpForm(editRecipe) {
 
     document.getElementById("cancelButton").onclick = function () {
         if (editRecipe) {
-            window.location.href = "../recipeOverview.html?id=" + editRecipe.id;
+            window.location.href = "recipeOverview.html?id=" + editRecipe.id;
         } else {
             window.location.href = "index.html";
         }
@@ -368,7 +368,6 @@ function setUpForm(editRecipe) {
 
 function startPage() {
     if (!document.getElementById("RecipeCardOverview")) {
-        showRecipeCards();
     } else if (pageMode === "add") {
         document.getElementById("RecipeCardOverview").classList.add("hidden");
         document.getElementById("RecipeCardBack").classList.add("hidden");

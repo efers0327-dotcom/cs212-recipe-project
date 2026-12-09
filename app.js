@@ -5,7 +5,7 @@ const sampleRecipes = [
         category: "Dessert",
         cookTime: 25,
         servings: 24,
-        image: "accessory-files/picture.png",
+        image: "picture.png",
         ingredients: [
             { quantity: "2 1/4", unit: "cups", name: "flour" },
             { quantity: "1", unit: "cup", name: "butter" },
@@ -27,7 +27,7 @@ const sampleRecipes = [
         category: "Main Course",
         cookTime: 45,
         servings: 4,
-        image: "accessory-files/picture.png",
+        image: "picture.png",
         ingredients: [
             { quantity: "1", unit: "lb", name: "spaghetti" },
             { quantity: "1", unit: "lb", name: "ground beef" },
